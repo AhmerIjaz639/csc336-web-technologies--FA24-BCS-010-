@@ -41,5 +41,6 @@ available when navigating between pages or refreshing. Product cards are rendere
 `products.json` with the Fetch API. Checkout validates the customer's name, email, phone,
 and delivery address in the browser; it does not submit payment or personal data to a server.
 
-The completion PDF is `Assignment_03_Ahmer_Ijaz.pdf`. Its browser-console screenshot should
-be captured after running the site and confirming there are no console errors.
+`Assignment_03_Ahmer_Ijaz.pdf` contains the implementation summary and browser-test results.
+The browser tests recorded zero console or page errors. A screenshot of Chrome DevTools
+Console still needs to be added if a visible console screenshot is required by the submission.
