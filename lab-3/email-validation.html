@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation | Lab 3</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f6f8; color: #17212b; font: 16px/1.5 Arial, sans-serif; }
+        main { margin: 8vh auto; max-width: 620px; padding: 32px; }
+        .card { background: white; border: 1px solid #dfe5eb; border-radius: 16px; padding: 32px; }
+        nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+        nav a { color: #205a91; }
+        h1 { margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 22px 0 8px; }
+        input { border: 1px solid #9aa8b5; border-radius: 8px; font: inherit; padding: 12px; width: 100%; }
+        input:focus { border-color: #205a91; outline: 2px solid #c8dff4; }
+        #email-feedback { min-height: 26px; margin: 10px 0 0; }
+        .valid { color: #18713c; }
+        .invalid { color: #b42318; }
+        .hint { color: #536271; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <main>
+        <nav aria-label="Lab 3 exercises">
+            <a href="quantity-stepper.html">Quantity stepper</a>
+            <a href="live-search.html">Live product search</a>
+            <a href="email-validation.html">Email validation</a>
+        </nav>
+        <section class="card" aria-labelledby="page-title">
+            <h1 id="page-title">Email validation</h1>
+            <p>Enter an email address to check its format as you type.</p>
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="name@example.com" autocomplete="email" aria-describedby="email-feedback">
+            <p id="email-feedback" aria-live="polite">Your email status will appear here.</p>
+            <p class="hint">The check uses a regular expression and does not submit your address.</p>
+        </section>
+    </main>
+    <script>
+        "use strict";
+
+        const emailInput = document.getElementById("email");
+        const feedback = document.getElementById("email-feedback");
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        emailInput.addEventListener("input", function () {
+            const email = emailInput.value.trim();
+            feedback.classList.remove("valid", "invalid");
+
+            if (!email) {
+                feedback.textContent = "Your email status will appear here.";
+                return;
+            }
+
+            if (emailPattern.test(email)) {
+                feedback.textContent = "✓ This email address looks valid.";
+                feedback.classList.add("valid");
+            } else {
+                feedback.textContent = "✗ Enter a valid email address (for example, name@example.com).";
+                feedback.classList.add("invalid");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Product Search | Lab 3</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4f6f8; color: #17212b; font: 16px/1.5 Arial, sans-serif; }
+        main { margin: 8vh auto; max-width: 620px; padding: 32px; }
+        .card { background: white; border: 1px solid #dfe5eb; border-radius: 16px; padding: 32px; }
+        nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+        nav a { color: #205a91; }
+        h1 { margin-top: 0; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; }
+        input { border: 1px solid #9aa8b5; border-radius: 8px; font: inherit; padding: 12px; width: 100%; }
+        input:focus { border-color: #205a91; outline: 2px solid #c8dff4; }
+        #result-count { color: #536271; font-size: 14px; margin: 10px 0; }
+        ul { display: grid; gap: 8px; list-style: none; margin: 18px 0 0; padding: 0; }
+        li { background: #f4f6f8; border-radius: 7px; padding: 9px 12px; }
+    </style>
+</head>
+<body>
+    <main>
+        <nav aria-label="Lab 3 exercises">
+            <a href="quantity-stepper.html">Quantity stepper</a>
+            <a href="live-search.html">Live product search</a>
+            <a href="email-validation.html">Email validation</a>
+        </nav>
+        <section class="card" aria-labelledby="page-title">
+            <h1 id="page-title">Live product search</h1>
+            <label for="search">Search the product list</label>
+            <input id="search" type="search" placeholder="Try “runner”" autocomplete="off">
+            <p id="result-count" aria-live="polite"></p>
+            <ul id="products" aria-label="Matching products"></ul>
+        </section>
+    </main>
+    <script>
+        "use strict";
+
+        const productNames = [
+            "Air Max 90",
+            "Air Force 1",
+            "Everyday Runner",
+            "Court Vision Low",
+            "Trail Running Shoe",
+            "Training Hoodie",
+            "Classic Cotton T-Shirt",
+            "Elemental Backpack",
+            "Everyday Sports Socks",
+            "Lightweight Running Shorts"
+        ];
+        const searchInput = document.getElementById("search");
+        const productList = document.getElementById("products");
+        const resultCount = document.getElementById("result-count");
+
+        function renderProducts() {
+            const query = searchInput.value.trim().toLowerCase();
+            const matches = productNames.filter(function (name) {
+                return name.toLowerCase().includes(query);
+            });
+
+            productList.replaceChildren();
+            matches.forEach(function (name) {
+                const item = document.createElement("li");
+                item.textContent = name;
+                productList.appendChild(item);
+            });
+
+            resultCount.textContent = matches.length
+                ? matches.length + " of " + productNames.length + " products"
+                : "No products found";
+        }
+
+        searchInput.addEventListener("input", renderProducts);
+        renderProducts();
+    </script>
+</body>
+</html>
