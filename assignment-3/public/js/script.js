@@ -409,6 +409,12 @@ function initializeCheckout() {
 }
 
 document.addEventListener("click", function (event) {
+    const checkoutLink = event.target.closest("#checkout-link");
+    if (checkoutLink && checkoutLink.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        return;
+    }
+
     const button = event.target.closest(".add-to-cart");
     if (button) addToCart(button);
 });
