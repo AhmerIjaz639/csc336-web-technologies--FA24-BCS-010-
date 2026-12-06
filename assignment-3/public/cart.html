@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag | Nike Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="utility-bar">
+            <a href="/">Jordan</a>
+            <nav aria-label="Utility navigation">
+                <a href="#stores">Find a Store</a><a href="#help">Help</a>
+                <a href="#join">Join Us</a><a href="#signin">Sign In</a>
+            </nav>
+        </div>
+        <div class="main-bar navbar navbar-expand">
+            <a class="brand" href="/" aria-label="Nike home">NIKE</a>
+            <nav class="main-nav navbar-nav" aria-label="Main navigation">
+                <a class="nav-link" href="/#new">New</a><a class="nav-link" href="/#men">Men</a>
+                <a class="nav-link" href="/#women">Women</a><a class="nav-link" href="/#kids">Kids</a>
+                <a class="nav-link" href="/#sport">Sport</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/" id="cart-link" aria-label="Shopping cart">Bag (0)</a>
+            </div>
+        </div>
+    </header>
+    <main class="shopping-page">
+        <h1>Your Bag</h1>
+        <p id="empty-cart" class="empty-message" hidden>Your bag is empty. <a href="/">Explore products</a>.</p>
+        <div id="cart-items" class="cart-items" aria-live="polite"></div>
+        <section class="cart-summary" aria-label="Order summary">
+            <p class="cart-total-line"><span>Subtotal</span><strong id="cart-total">$0.00</strong></p>
+            <p class="delivery-note">Shipping and taxes are calculated at checkout.</p>
+            <a class="button button-dark" id="checkout-link" href="/checkout.html">Continue to checkout</a>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-links">
+            <div><h2>Help</h2><a href="#contact">Contact Us</a><a href="#status">Order Status</a></div>
+            <div><h2>About Nike</h2><a href="#about">About Us</a><a href="#careers">Careers</a></div>
+            <div><h2>Follow Us</h2><a href="#instagram">Instagram</a><a href="#facebook">Facebook</a></div>
+        </div>
+        <p class="copyright">&copy; 2026 Nike Store Practice Page</p>
+    </footer>
+    <script src="/js/script.js"></script>
+</body>
+</html>

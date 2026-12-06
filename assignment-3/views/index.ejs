@@ -38,12 +38,11 @@
         <section class="products-section" aria-labelledby="products-heading">
             <div class="section-heading">
                 <h2 id="products-heading">Featured products</h2>
-                <p><%= products.length %> products</p>
+                <p id="product-count" aria-live="polite">Loading products...</p>
             </div>
-            <div class="product-grid">
-                <% products.forEach((product) => { %>
-                    <%- include("partials/product-card", { product }) %>
-                <% }) %>
+            <div class="product-grid" aria-live="polite"></div>
+            <div id="product-load-error" class="no-results" role="alert" hidden>
+                Products could not be loaded. Please refresh the page and try again.
             </div>
         </section>
     </main>

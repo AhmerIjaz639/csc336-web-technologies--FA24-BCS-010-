@@ -28,7 +28,12 @@
                     <option value="3">3</option>
                 </select>
                 <button class="button button-dark button-large add-to-cart" type="button"
-                    data-product-id="<%= product.id %>" data-product-name="<%= product.name %>">
+                    data-product-id="<%= product.id %>"
+                    data-product-name="<%= product.name %>"
+                    data-product-subtitle="<%= product.subtitle %>"
+                    data-product-price="<%= product.price %>"
+                    data-product-image="<%= product.image %>"
+                    data-product-alt="<%= product.alt %>">
                     Add to Cart
                 </button>
                 <p class="delivery-note">Free delivery and returns on all orders.</p>
