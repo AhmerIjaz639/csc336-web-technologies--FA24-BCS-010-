@@ -1,0 +1,34 @@
+const mongoose = require("mongoose");
+const slugify = require("slugify");
+
+const productSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    slug: { type: String, required: true, unique: true, lowercase: true },
+    subtitle: { type: String, trim: true, default: "" },
+    description: { type: String, trim: true, default: "" },
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true
+    },
+    price: { type: Number, required: true, min: 0 },
+    image: {
+      type: String,
+      default:
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+    },
+    alt: { type: String, trim: true, default: "" },
+    featured: { type: Boolean, default: false },
+    stock: { type: Number, min: 0, default: 20 }
+  },
+  { timestamps: true }
+);
+
+productSchema.pre("validate", function () {
+  if (this.isModified("name")) {
+    this.slug = slugify(this.name, { lower: true, strict: true });
+  }
+});
+
+module.exports = mongoose.model("Product", productSchema);

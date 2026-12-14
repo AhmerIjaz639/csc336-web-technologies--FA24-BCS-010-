@@ -1,0 +1,6 @@
+{
+  "port": "NIKE_SHOP_PORT",
+  "mongoURI": "NIKE_SHOP_MONGO_URI",
+  "sessionSecret": "NIKE_SHOP_SESSION_SECRET",
+  "jwtSecret": "NIKE_SHOP_JWT_SECRET"
+}

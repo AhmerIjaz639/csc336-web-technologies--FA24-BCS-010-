@@ -1,0 +1,6 @@
+{
+  "port": 3000,
+  "mongoURI": "mongodb://127.0.0.1:27017/nike-store",
+  "sessionSecret": "change-this-local-development-secret",
+  "jwtSecret": "change-this-local-development-jwt-secret"
+}

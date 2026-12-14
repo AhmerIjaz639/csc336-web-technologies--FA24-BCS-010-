@@ -1,49 +1,18 @@
-const express = require("express");
-const path = require("path");
+const mongoose = require("mongoose");
+const config = require("config");
+const app = require("./app");
 
-const app = express();
-const PORT = process.env.PORT || 3000;
-const products = require("./public/products.json");
+const port = config.get("port");
 
-app.set("view engine", "ejs");
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
-
-app.get("/", (req, res) => {
-  res.render("index", {
-    title: "Nike Store | Products",
-    activePage: "home"
-  });
-});
-
-app.get("/product/:id", (req, res) => {
-  const product = products.find((item) => item.id === req.params.id);
-  if (!product) {
-    return res.status(404).render("404", {
-      title: "Product Not Found",
-      activePage: ""
+mongoose
+  .connect(config.get("mongoURI"))
+  .then(() => {
+    console.log("MongoDB connected.");
+    app.listen(port, () => {
+      console.log(`Nike Store is running at http://localhost:${port}`);
     });
-  }
-
-  res.render("product", {
-    title: `${product.name} | Nike Store`,
-    product,
-    activePage: ""
+  })
+  .catch((error) => {
+    console.error("Could not connect to MongoDB:", error.message);
+    process.exitCode = 1;
   });
-});
-
-app.get("/api/products", (req, res) => {
-  res.json(products);
-});
-
-app.use((req, res) => {
-  res.status(404).render("404", {
-    title: "Page Not Found",
-    activePage: ""
-  });
-});
-
-app.listen(PORT, () => {
-  console.log(`Nike Express app listening at http://localhost:${PORT}`);
-});
