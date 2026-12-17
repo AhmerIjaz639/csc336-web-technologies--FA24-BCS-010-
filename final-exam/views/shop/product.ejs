@@ -1,0 +1,35 @@
+<nav class="breadcrumb content-width" aria-label="Breadcrumb">
+  <a href="/shop">Shop</a><span aria-hidden="true">/</span>
+  <a href="/shop/category/<%= product.category.slug %>"><%= product.category.name %></a><span aria-hidden="true">/</span>
+  <span aria-current="page"><%= product.name %></span>
+</nav>
+
+<section class="product-detail content-width">
+  <div class="detail-image">
+    <img src="<%= product.image %>" alt="<%= product.alt || product.name %>">
+  </div>
+  <div class="detail-content">
+    <p class="eyebrow"><%= product.subtitle || product.category.name %></p>
+    <h1><%= product.name %></h1>
+    <p class="detail-price">$<%= Number(product.price).toFixed(2) %></p>
+    <p class="product-description"><%= product.description || "Designed for comfortable movement and everyday wear." %></p>
+    <form action="/cart/add/<%= product._id %>" method="post" class="add-product-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="quantity-label" for="quantity">Quantity</label>
+      <input id="quantity" name="quantity" type="number" min="1" max="99" value="1" required>
+      <button class="button button-dark button-large" type="submit">Add to bag</button>
+    </form>
+    <p class="delivery-note">Demo store: no real payment is collected.</p>
+  </div>
+</section>
+
+<% if (relatedProducts.length) { %>
+  <section class="products-section content-width">
+    <div class="section-heading"><h2>You may also like</h2></div>
+    <div class="product-grid">
+      <% relatedProducts.forEach((relatedProduct) => { %>
+        <%- include("../partials/product-card", { product: relatedProduct }) %>
+      <% }) %>
+    </div>
+  </section>
+<% } %>

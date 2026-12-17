@@ -9,7 +9,12 @@ function readToken(req, res) {
   }
 
   try {
-    return jwt.verify(token, config.get("jwtSecret")).user;
+    const payload = jwt.verify(token, config.get("jwtSecret"));
+    if (!payload.user || typeof payload.user.id !== "string") {
+      res.status(401).json({ message: "Authentication token is invalid or expired." });
+      return null;
+    }
+    return payload.user;
   } catch {
     res.status(401).json({ message: "Authentication token is invalid or expired." });
     return null;

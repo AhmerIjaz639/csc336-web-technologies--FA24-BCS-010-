@@ -1,0 +1,47 @@
+<section class="shopping-page">
+  <h1>Your bag</h1>
+  <% if (cart.items.length) { %>
+    <div class="cart-layout">
+      <div class="cart-items">
+        <% cart.items.forEach(({ product, quantity }) => { %>
+          <article class="cart-item">
+            <a href="/product/<%= product.slug %>"><img src="<%= product.image %>" alt="<%= product.alt || product.name %>"></a>
+            <div class="cart-item-details">
+              <h2><a href="/product/<%= product.slug %>"><%= product.name %></a></h2>
+              <p><%= product.subtitle || (product.category && product.category.name) || "Sportswear" %></p>
+              <p>$<%= Number(product.price).toFixed(2) %> each</p>
+              <form action="/cart/remove/<%= product._id %>" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="text-button" type="submit">Remove</button>
+              </form>
+            </div>
+            <form action="/cart/update/<%= product._id %>" method="post" class="cart-item-controls">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <label for="quantity-<%= product._id %>">Quantity</label>
+              <div class="quantity-update">
+                <input id="quantity-<%= product._id %>" name="quantity" type="number" min="1" max="99" value="<%= quantity %>">
+                <button class="button button-outline" type="submit">Update</button>
+              </div>
+            </form>
+            <strong class="cart-line-total">$<%= (product.price * quantity).toFixed(2) %></strong>
+          </article>
+        <% }) %>
+        <form action="/cart/clear" method="post" class="clear-cart-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="text-button" type="submit">Empty bag</button>
+        </form>
+      </div>
+      <aside class="cart-summary" aria-label="Order summary">
+        <h2>Summary</h2>
+        <p class="cart-total-line"><span>Subtotal</span><strong>$<%= cart.total.toFixed(2) %></strong></p>
+        <p class="delivery-note">Shipping and taxes are calculated at checkout.</p>
+        <a class="button button-dark" href="/checkout">Continue to checkout</a>
+      </aside>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>Your bag is empty</h2><p>Find something that moves you.</p>
+      <a class="button button-dark" href="/shop">Shop products</a>
+    </div>
+  <% } %>
+</section>

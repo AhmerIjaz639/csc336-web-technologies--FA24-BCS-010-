@@ -1,0 +1,15 @@
+<header class="admin-page-heading"><p class="eyebrow">Overview</p><h1>Store dashboard</h1><p>Manage the catalogue and review incoming orders.</p></header>
+<section class="admin-stats">
+  <article><span>Products</span><strong><%= productCount %></strong><a href="/admin/products">Manage products →</a></article>
+  <article><span>Collections</span><strong><%= categoryCount %></strong><a href="/admin/categories">Manage collections →</a></article>
+  <article><span>Customers</span><strong><%= userCount %></strong></article>
+  <article><span>Orders</span><strong><%= orderCount %></strong><a href="/admin/orders">View orders →</a></article>
+</section>
+<section class="admin-panel">
+  <div class="admin-section-heading"><h2>Recent orders</h2><a class="text-link" href="/admin/orders">All orders</a></div>
+  <% if (recentOrders.length) { %>
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr></thead><tbody>
+      <% recentOrders.forEach((order) => { %><tr><td><a href="/admin/orders/<%= order._id %>">#<%= String(order._id).slice(-8).toUpperCase() %></a></td><td><%= order.user ? order.user.name : "Account removed" %></td><td><%= new Date(order.createdAt).toLocaleDateString() %></td><td><span class="status-badge status-<%= order.status %>"><%= order.status %></span></td><td>$<%= order.total.toFixed(2) %></td></tr><% }) %>
+    </tbody></table></div>
+  <% } else { %><p class="empty-message">Orders will appear here after customers check out.</p><% } %>
+</section>

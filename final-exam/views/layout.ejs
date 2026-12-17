@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <%- include("partials/head", { title }) %>
+  <body>
+    <%- include("partials/header") %>
+    <div class="flash-wrap" aria-live="polite">
+      <% successMessages.forEach((message) => { %><p class="flash flash-success"><%= message %></p><% }) %>
+      <% errorMessages.forEach((message) => { %><p class="flash flash-error"><%= message %></p><% }) %>
+    </div>
+    <main id="main-content"><%- body %></main>
+    <%- include("partials/footer") %>
+    <script src="/js/script.js" defer></script>
+  </body>
+</html>

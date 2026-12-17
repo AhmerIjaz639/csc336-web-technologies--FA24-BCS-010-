@@ -19,8 +19,7 @@ const productSchema = new mongoose.Schema(
         "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
     },
     alt: { type: String, trim: true, default: "" },
-    featured: { type: Boolean, default: false },
-    stock: { type: Number, min: 0, default: 20 }
+    featured: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

@@ -8,6 +8,7 @@ module.exports = async function viewLocals(req, res, next) {
       (count, item) => count + item.quantity,
       0
     );
+    res.locals.categories = [];
     res.locals.categories = await Category.find().sort("name").lean();
     next();
   } catch (error) {

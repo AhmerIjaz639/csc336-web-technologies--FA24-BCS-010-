@@ -1,0 +1,17 @@
+<header class="admin-page-heading"><p class="eyebrow">Catalogue</p><h1><%= product ? "Edit product" : "Add product" %></h1><p>Product details are stored in MongoDB.</p></header>
+<form class="admin-form admin-panel" action="<%= product ? `/admin/products/${product._id}` : "/admin/products" %>" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="form-field"><label for="name">Product name</label><input id="name" name="name" required maxlength="120" value="<%= product ? product.name : "" %>"></div>
+  <div class="form-field"><label for="subtitle">Short label</label><input id="subtitle" name="subtitle" value="<%= product ? product.subtitle : "" %>" placeholder="Men's shoes"></div>
+  <div class="form-field"><label for="description">Description</label><textarea id="description" name="description" rows="5"><%= product ? product.description : "" %></textarea></div>
+  <div class="form-field"><label for="category">Collection</label><select id="category" name="category" required><option value="">Choose a collection</option>
+    <% categories.forEach((category) => { %><option value="<%= category._id %>" <%= product && String(product.category) === String(category._id) ? "selected" : "" %>><%= category.name %></option><% }) %>
+  </select></div>
+  <div class="form-field"><label for="price">Price (USD)</label><input id="price" name="price" type="number" min="0" step="0.01" required value="<%= product ? product.price : "" %>"></div>
+  <div class="form-field"><label for="image">Product image</label><input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp"><small>JPG, PNG, or WebP; maximum 5 MB.</small>
+    <% if (product && product.image) { %><img class="form-image-preview" src="<%= product.image %>" alt="Current product image"><% } %>
+  </div>
+  <div class="form-field"><label for="alt">Image description (alt text)</label><input id="alt" name="alt" value="<%= product ? product.alt : "" %>"></div>
+  <label class="checkbox-field"><input name="featured" type="checkbox" <%= product && product.featured ? "checked" : "" %>> Show as featured on home page</label>
+  <div class="form-actions"><button class="button button-dark" type="submit">Save product</button><a class="button button-outline" href="/admin/products">Cancel</a></div>
+</form>

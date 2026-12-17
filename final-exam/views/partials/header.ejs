@@ -1,29 +1,34 @@
 <header class="site-header">
-    <div class="utility-bar">
-        <a href="/">Jordan</a>
-        <nav aria-label="Utility navigation">
-            <a href="#stores">Find a Store</a>
-            <a href="#help">Help</a>
-            <a href="#join">Join Us</a>
-            <a href="#signin">Sign In</a>
-        </nav>
+  <div class="utility-bar">
+    <a href="/shop">Member benefits</a>
+    <nav aria-label="Account navigation">
+      <% if (user) { %>
+        <% if (user.role === "admin") { %><a href="/admin">Store admin</a><% } %>
+        <a href="/account/orders">My orders</a>
+        <form action="/auth/logout" method="post" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="link-button">Sign out</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/register">Join Us</a>
+        <a href="/auth/login">Sign In</a>
+      <% } %>
+    </nav>
+  </div>
+  <div class="main-bar">
+    <a class="brand" href="/" aria-label="Nike Store home">NIKE</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/shop">All</a>
+      <% (categories || []).forEach((category) => { %>
+        <a href="/shop/category/<%= category.slug %>"><%= category.name %></a>
+      <% }) %>
+    </nav>
+    <div class="header-actions">
+      <form class="header-search" action="/shop" method="get">
+        <label class="visually-hidden" for="header-search">Search products</label>
+        <input id="header-search" name="search" type="search" placeholder="Search" value="<%= typeof search === 'undefined' ? '' : search %>">
+      </form>
+      <a href="/cart" class="bag-link" aria-label="Shopping bag, <%= cartCount %> items">Bag (<%= cartCount %>)</a>
     </div>
-    <div class="main-bar navbar navbar-expand">
-        <a class="brand" href="/" aria-label="Nike home">NIKE</a>
-        <nav class="main-nav navbar-nav" aria-label="Main navigation">
-            <a class="nav-link" href="/#new">New</a>
-            <a class="nav-link" href="/#men">Men</a>
-            <a class="nav-link" href="/#women">Women</a>
-            <a class="nav-link" href="/#kids">Kids</a>
-            <a class="nav-link" href="/#sport">Sport</a>
-        </nav>
-        <div class="header-actions">
-            <label class="search">
-                <span class="visually-hidden">Search products</span>
-                <input type="search" id="header-search" placeholder="Search">
-            </label>
-            <a href="#favorites" aria-label="Favorites">♡</a>
-            <a href="/cart.html" id="cart-link" aria-label="Shopping cart">Bag (0)</a>
-        </div>
-    </div>
+  </div>
 </header>

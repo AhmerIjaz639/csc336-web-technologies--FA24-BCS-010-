@@ -49,7 +49,7 @@ async function getCart(req) {
 
   const products = await Product.find({
     _id: { $in: cookieItems.map((item) => item.productId) }
-  }).lean();
+  }).populate("category", "name slug").lean();
   const productById = new Map(products.map((product) => [String(product._id), product]));
   const items = cookieItems
     .map((cookieItem) => {

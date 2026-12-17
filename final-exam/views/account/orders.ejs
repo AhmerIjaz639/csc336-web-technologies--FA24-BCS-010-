@@ -1,0 +1,24 @@
+<section class="shopping-page">
+  <p class="eyebrow">Account</p>
+  <h1>Your orders</h1>
+  <% if (orders.length) { %>
+    <div class="orders-list">
+      <% orders.forEach((order) => { %>
+        <article class="order-card">
+          <div class="order-card-heading">
+            <div><h2>Order <%= String(order._id).slice(-8).toUpperCase() %></h2><p><%= new Date(order.createdAt).toLocaleDateString() %></p></div>
+            <span class="status-badge status-<%= order.status %>"><%= order.status %></span>
+          </div>
+          <ul>
+            <% order.items.forEach((item) => { %>
+              <li><span><%= item.name %> × <%= item.quantity %></span><strong>$<%= (item.price * item.quantity).toFixed(2) %></strong></li>
+            <% }) %>
+          </ul>
+          <p class="cart-total-line"><span>Total</span><strong>$<%= order.total.toFixed(2) %></strong></p>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state"><h2>No orders yet</h2><p>Your placed orders will appear here.</p><a class="button button-dark" href="/shop">Shop products</a></div>
+  <% } %>
+</section>

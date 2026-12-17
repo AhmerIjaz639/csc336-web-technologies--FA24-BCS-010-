@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <%- include("partials/head", { title: `${title} | Nike Store Admin` }) %>
+  <body class="admin-body">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/admin">NIKE <span>STORE ADMIN</span></a>
+      <nav aria-label="Admin navigation">
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/products">Products</a>
+        <a href="/admin/categories">Collections</a>
+        <a href="/admin/orders">Orders</a>
+        <a href="/admin/change-password">Change password</a>
+        <a href="/">View storefront</a>
+      </nav>
+      <p class="admin-signed-in">Signed in as <strong><%= user.name %></strong></p>
+    </aside>
+    <main class="admin-main">
+      <div class="flash-wrap" aria-live="polite">
+        <% successMessages.forEach((message) => { %><p class="flash flash-success"><%= message %></p><% }) %>
+        <% errorMessages.forEach((message) => { %><p class="flash flash-error"><%= message %></p><% }) %>
+      </div>
+      <%- body %>
+    </main>
+    <script src="/js/script.js" defer></script>
+  </body>
+</html>

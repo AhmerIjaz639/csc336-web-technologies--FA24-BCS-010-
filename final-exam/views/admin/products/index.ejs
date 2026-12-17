@@ -1,0 +1,12 @@
+<header class="admin-page-heading admin-heading-row"><div><p class="eyebrow">Catalogue</p><h1>Products</h1><p><%= products.length %> products in the store.</p></div><a class="button button-dark" href="/admin/products/new">Add product</a></header>
+<section class="admin-panel">
+  <% if (products.length) { %>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Collection</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead><tbody>
+      <% products.forEach((product) => { %><tr>
+        <td><div class="admin-product-cell"><img src="<%= product.image %>" alt=""><span><strong><%= product.name %></strong><small><%= product.subtitle %></small></span></div></td>
+        <td><%= product.category ? product.category.name : "Unassigned" %></td><td>$<%= product.price.toFixed(2) %></td><td><%= product.featured ? "Yes" : "No" %></td>
+        <td><div class="table-actions"><a href="/admin/products/<%= product._id %>/edit">Edit</a><form action="/admin/products/<%= product._id %>/delete" method="post" data-confirm="Delete this product?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="text-button" type="submit">Delete</button></form></div></td>
+      </tr><% }) %>
+    </tbody></table></div>
+  <% } else { %><p class="empty-message">No products yet. Add the first product.</p><% } %>
+</section>
