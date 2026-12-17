@@ -154,23 +154,6 @@ The API base path is `/api`. Admin-protected endpoints require `x-auth-token: <J
 | POST | `/api/shop/orders` | Any logged-in user |
 | GET | `/api/shop/home`, `/api/shop/products...` | Public customer catalogue |
 
-## Viva quick explanations
-
-**Why separate routes and controllers?** Routes describe URLs and middleware. Controllers implement each request's behavior, making routing easy to scan and business logic easier to find and test.
-
-**What is Mongoose?** An ODM: schemas describe document shape and validation, while models provide methods such as `find`, `create`, and `findById`.
-
-**Session versus JWT?** The storefront uses a session ID cookie and server-side session data. The JSON API uses a signed token that the client sends in a header; its middleware verifies the token and role.
-
-**Why is the cart not trusted?** The browser can change its own cookie. It holds only product IDs and quantities; checkout reloads product documents and prices on the server.
-
-**What does `populate()` do?** It replaces a stored MongoDB ObjectId reference with the referenced document fields needed by the page/API.
-
-**What does `next()` do?** It passes control to the next middleware/route handler. Passing an error to `next(error)` enters the centralized error handler.
-
-**Where is the cache?** There is no application cache. MongoDB stores users, products, categories, orders, and sessions; browser cookies hold the session ID and cart state.
-
-**Does checkout charge a card?** No. It validates shipping details and saves a demo order; no payment provider or payment details are involved.
 
 ## Notes
 
