@@ -4,6 +4,8 @@ A Nike-inspired **learning e-commerce website** built with Express, EJS, vanilla
 
 > This is a coursework demo, not an official Nike website. It does not process payments.
 
+> **AI assistance note:** This project was built with AI assistance. I have reviewed it and understand nearly all of its structure, architecture, functionality, and security concepts, and I am continuing to learn the details.
+
 ## What works
 
 - Responsive storefront, product detail pages, category collections, search, sorting, and pagination.
