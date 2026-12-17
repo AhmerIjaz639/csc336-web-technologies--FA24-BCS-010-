@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4 | Products API</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <h1>Products</h1>
+        <p id="status" role="status">Loading products...</p>
+        <ul id="products"></ul>
+    </main>
+    <script>
+        fetch("/api/products")
+            .then(function (response) {
+                if (!response.ok) throw new Error("API returned " + response.status);
+                return response.json();
+            })
+            .then(function (products) {
+                const list = document.getElementById("products");
+                products.forEach(function (product) {
+                    const item = document.createElement("li");
+                    item.textContent = product.name + " — " + product.category + " — $" + product.price;
+                    list.appendChild(item);
+                });
+                document.getElementById("status").textContent = products.length + " products loaded from the API.";
+            })
+            .catch(function (error) {
+                document.getElementById("status").textContent = "Could not load products: " + error.message;
+            });
+    </script>
+</body>
+</html>

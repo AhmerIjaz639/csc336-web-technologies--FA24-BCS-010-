@@ -8,18 +8,18 @@
 
     <main>
         <div class="breadcrumb">
-            <a href="/">Products</a><span>/</span><span><%= product.name %></span>
+            <a href="/">Products</a><span>/</span><span id="product-breadcrumb">Loading...</span>
         </div>
 
-        <section class="product-detail">
+        <section class="product-detail" id="product-detail" data-product-id="<%= productId %>">
             <div class="detail-image">
-                <img src="<%= product.image.replace('w=700', 'w=1000') %>" alt="<%= product.alt %>">
+                <img id="detail-image" src="" alt="">
             </div>
 
             <div class="detail-content">
                 <p class="eyebrow">Nike Running</p>
-                <h1><%= product.name %></h1>
-                <p class="detail-price">$<%= product.price %></p>
+                <h1 id="detail-name">Loading product...</h1>
+                <p class="detail-price" id="detail-price"></p>
 
                 <label class="quantity-label" for="quantity">Quantity</label>
                 <select id="quantity" name="quantity">
@@ -28,20 +28,16 @@
                     <option value="3">3</option>
                 </select>
                 <button class="button button-dark button-large add-to-cart" type="button"
-                    data-product-id="<%= product.id %>"
-                    data-product-name="<%= product.name %>"
-                    data-product-subtitle="<%= product.subtitle %>"
-                    data-product-price="<%= product.price %>"
-                    data-product-image="<%= product.image %>"
-                    data-product-alt="<%= product.alt %>">
+                    id="detail-add-to-cart" disabled>
                     Add to Cart
                 </button>
                 <p class="delivery-note">Free delivery and returns on all orders.</p>
+                <p id="detail-load-error" class="no-results" role="alert" hidden>Product could not be loaded.</p>
             </div>
 
             <div class="detail-description">
                 <h2>Description</h2>
-                <p>The <%= product.name %> delivers comfort and a bold look for everyday movement. Its cushioned design and durable sole help you stay ready for whatever the day brings.</p>
+                <p id="detail-description">This product delivers comfort and a bold look for everyday movement.</p>
                 <p>The stitched details and carefully selected materials stay true to Nike's performance heritage, while updated construction delivers comfort all day long.</p>
                 <p>Lightweight cushioning provides support and a bold look that works across generations of sneaker and sportswear culture.</p>
                 <p>Whether you are heading out for a workout, running errands, or meeting friends, this piece moves with you and works with a variety of outfits.</p>

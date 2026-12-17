@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head") %>
+</head>
+<body>
+    <%- include("partials/header") %>
+    <main class="shopping-page">
+        <h1><%= mode === "register" ? "Create your account" : "Sign in" %></h1>
+        <form id="auth-form" data-mode="<%= mode %>">
+            <% if (mode === "register") { %>
+            <div class="form-field">
+                <label for="auth-name">Full name</label>
+                <input id="auth-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            </div>
+            <% } %>
+            <div class="form-field">
+                <label for="auth-email">Email</label>
+                <input id="auth-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password"
+                    autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>"
+                    minlength="8" maxlength="72" required>
+                <small>Use 8–72 characters.</small>
+            </div>
+            <button class="button button-dark" type="submit">
+                <%= mode === "register" ? "Create account" : "Sign in" %>
+            </button>
+            <p id="auth-message" class="success-message" role="status"></p>
+        </form>
+        <p>
+            <% if (mode === "register") { %>
+                Already registered? <a href="/login">Sign in</a>
+            <% } else { %>
+                New to the store? <a href="/register">Create an account</a>
+            <% } %>
+        </p>
+    </main>
+    <%- include("partials/footer") %>
+    <script src="/js/script.js"></script>
+</body>
+</html>

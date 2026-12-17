@@ -1,6 +1,7 @@
 "use strict";
 
 const CART_STORAGE_KEY = "nike-cart";
+const AUTH_TOKEN_KEY = "nike-auth-token";
 const currency = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD"
@@ -186,7 +187,7 @@ function initializeProductListing() {
         }
     }
 
-    fetch("/products.json")
+    fetch("/api/products")
         .then(function (response) {
             if (!response.ok) {
                 throw new Error("Product request failed with status " + response.status);
@@ -233,6 +234,40 @@ function initializeProductListing() {
             renderProducts();
         });
     }
+}
+
+function initializeProductDetail() {
+    const detail = document.getElementById("product-detail");
+    if (!detail) return;
+
+    fetch("/api/products/" + encodeURIComponent(detail.dataset.productId))
+        .then(function (response) {
+            if (!response.ok) throw new Error("Product request failed with status " + response.status);
+            return response.json();
+        })
+        .then(function (product) {
+            document.getElementById("product-breadcrumb").textContent = product.name;
+            document.getElementById("detail-name").textContent = product.name;
+            document.getElementById("detail-price").textContent = currency.format(product.price);
+            document.getElementById("detail-description").textContent =
+                product.name + " delivers comfort and a bold look for everyday movement.";
+            const image = document.getElementById("detail-image");
+            image.src = product.image;
+            image.alt = product.alt || product.name;
+            const button = document.getElementById("detail-add-to-cart");
+            button.dataset.productId = product.id;
+            button.dataset.productName = product.name;
+            button.dataset.productSubtitle = product.subtitle || "";
+            button.dataset.productPrice = product.price;
+            button.dataset.productImage = product.image || "";
+            button.dataset.productAlt = product.alt || product.name;
+            button.disabled = false;
+        })
+        .catch(function (error) {
+            console.error("Unable to load product details.", error);
+            document.getElementById("detail-name").textContent = "Product unavailable";
+            document.getElementById("detail-load-error").hidden = false;
+        });
 }
 
 function renderCartPage() {
@@ -390,11 +425,53 @@ function initializeCheckout() {
             return;
         }
 
+        const token = localStorage.getItem(AUTH_TOKEN_KEY);
         const confirmation = document.getElementById("checkout-confirmation");
-        confirmation.textContent = "Thank you! Your demo order has been placed.";
-        cart = [];
-        saveCart();
-        form.reset();
+        if (!token) {
+            confirmation.textContent = "Please sign in before placing your order.";
+            window.location.href = "/login";
+            return;
+        }
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        fetch("/api/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-auth-token": token
+            },
+            body: JSON.stringify({
+                items: cart.map(function (item) {
+                    return { id: item.id, quantity: item.quantity };
+                }),
+                shippingInfo: {
+                    fullName: document.getElementById("name").value.trim(),
+                    email: email,
+                    phone: phone,
+                    address: document.getElementById("address").value.trim()
+                }
+            })
+        })
+            .then(function (response) {
+                return response.json().then(function (data) {
+                    if (!response.ok) throw new Error(data.message || "Order could not be placed.");
+                    return data;
+                });
+            })
+            .then(function (data) {
+                confirmation.textContent = "Thank you! Order " + data.orderId + " has been placed.";
+                cart = [];
+                saveCart();
+                form.reset();
+            })
+            .catch(function (error) {
+                confirmation.textContent = error.message;
+                console.error("Unable to place order.", error);
+            })
+            .finally(function () {
+                submitButton.disabled = false;
+            });
     });
 
     form.querySelectorAll("input, textarea").forEach(function (input) {
@@ -405,6 +482,42 @@ function initializeCheckout() {
                 input.setAttribute("aria-invalid", "false");
             }
         });
+    });
+}
+
+function initializeAuthForm() {
+    const form = document.getElementById("auth-form");
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const isRegister = form.dataset.mode === "register";
+        const message = document.getElementById("auth-message");
+        const payload = {
+            email: document.getElementById("auth-email").value.trim(),
+            password: document.getElementById("auth-password").value
+        };
+        if (isRegister) payload.name = document.getElementById("auth-name").value.trim();
+
+        fetch(isRegister ? "/api/auth/register" : "/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+            .then(function (response) {
+                return response.json().then(function (data) {
+                    if (!response.ok) throw new Error(data.message || "Authentication failed.");
+                    return data;
+                });
+            })
+            .then(function (data) {
+                localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+                message.textContent = "Signed in successfully. Taking you to your bag...";
+                window.location.href = "/cart.html";
+            })
+            .catch(function (error) {
+                message.textContent = error.message;
+            });
     });
 }
 
@@ -421,6 +534,8 @@ document.addEventListener("click", function (event) {
 
 updateCartCount();
 initializeProductListing();
+initializeProductDetail();
 renderCartPage();
 renderCheckoutSummary();
 initializeCheckout();
+initializeAuthForm();

@@ -533,7 +533,8 @@ img {
     grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
 }
 
-#checkout-form {
+#checkout-form,
+#auth-form {
     display: grid;
     gap: 18px;
 }
