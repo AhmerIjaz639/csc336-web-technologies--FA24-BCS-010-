@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Nike Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="utility-bar">
+            <a href="/">Jordan</a>
+            <nav aria-label="Utility navigation">
+                <a href="#stores">Find a Store</a><a href="#help">Help</a>
+                <a href="#join">Join Us</a><a href="#signin">Sign In</a>
+            </nav>
+        </div>
+        <div class="main-bar navbar navbar-expand">
+            <a class="brand" href="/" aria-label="Nike home">NIKE</a>
+            <nav class="main-nav navbar-nav" aria-label="Main navigation">
+                <a class="nav-link" href="/#new">New</a><a class="nav-link" href="/#men">Men</a>
+                <a class="nav-link" href="/#women">Women</a><a class="nav-link" href="/#kids">Kids</a>
+                <a class="nav-link" href="/#sport">Sport</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/cart.html" id="cart-link" aria-label="Shopping cart">Bag (0)</a>
+            </div>
+        </div>
+    </header>
+    <main class="shopping-page">
+        <div class="breadcrumb"><a href="/cart.html">Your Bag</a><span>/</span><span>Checkout</span></div>
+        <h1>Checkout</h1>
+        <p id="checkout-empty" class="empty-message" hidden>Your bag is empty. <a href="/">Explore products</a>.</p>
+        <div class="checkout-layout">
+            <form id="checkout-form" novalidate>
+                <div class="form-field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                    <span class="field-error" id="name-error" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <span class="field-error" id="email-error" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error">
+                    <span class="field-error" id="phone-error" aria-live="polite"></span>
+                </div>
+                <div class="form-field">
+                    <label for="address">Delivery address</label>
+                    <textarea id="address" name="address" autocomplete="street-address" rows="3" required aria-describedby="address-error"></textarea>
+                    <span class="field-error" id="address-error" aria-live="polite"></span>
+                </div>
+                <button class="button button-dark" type="submit">Place demo order</button>
+                <p id="checkout-confirmation" class="success-message" role="status"></p>
+            </form>
+            <aside class="checkout-order" aria-label="Order summary">
+                <h2>Order summary</h2>
+                <div id="checkout-summary"></div>
+                <p class="cart-total-line"><span>Total</span><strong id="checkout-total">$0.00</strong></p>
+            </aside>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-links">
+            <div><h2>Help</h2><a href="#contact">Contact Us</a><a href="#status">Order Status</a></div>
+            <div><h2>About Nike</h2><a href="#about">About Us</a><a href="#careers">Careers</a></div>
+            <div><h2>Follow Us</h2><a href="#instagram">Instagram</a><a href="#facebook">Facebook</a></div>
+        </div>
+        <p class="copyright">&copy; 2026 Nike Store Practice Page</p>
+    </footer>
+    <script src="/js/script.js"></script>
+</body>
+</html>
