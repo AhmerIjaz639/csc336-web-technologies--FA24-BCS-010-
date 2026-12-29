@@ -1,0 +1,18 @@
+<article class="product-card">
+  <a class="product-image-link" href="/products/<%= product._id %>">
+    <img src="<%= product.image %>" alt="<%= product.alt || product.name %>" loading="lazy">
+    <% if (product.featured) { %><span class="product-tag">Featured</span><% } %>
+  </a>
+  <div class="product-info">
+    <div>
+      <h3><a href="/product/<%= product.slug %>"><%= product.name %></a></h3>
+      <p><%= product.subtitle || (product.category && product.category.name) || "Sportswear" %></p>
+    </div>
+    <strong>Rs. <%= Number(product.price).toFixed(2) %></strong>
+  </div>
+  <form action="/cart/add/<%= product._id %>" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="quantity" value="1">
+    <button class="button button-dark" type="submit">Add to Cart</button>
+  </form>
+</article>
