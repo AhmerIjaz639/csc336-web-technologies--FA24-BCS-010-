@@ -1,7 +1,0 @@
-node_modules/
-public/uploads/*
-!public/uploads/.gitkeep
-config/local.json
-.env
-.env.*
-!.env.example
