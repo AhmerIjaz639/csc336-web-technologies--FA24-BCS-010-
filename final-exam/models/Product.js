@@ -8,11 +8,13 @@ const productSchema = new mongoose.Schema(
     subtitle: { type: String, trim: true, default: "" },
     description: { type: String, trim: true, default: "" },
     category: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Category",
-      required: true
+      type: String,
+      required: true,
+      trim: true,
+      enum: ["Shoes", "Clothing", "Bags", "Hoodies"]
     },
     price: { type: Number, required: true, min: 0 },
+    stock: { type: Number, required: true, default: 10, min: 0 },
     image: {
       type: String,
       default:
