@@ -1,5 +1,6 @@
 const Category = require("../models/Category");
 const Product = require("../models/Product");
+const mongoose = require("mongoose");
 
 const PAGE_SIZE = 12;
 
@@ -8,16 +9,44 @@ function escapeRegex(value) {
 }
 
 exports.home = async function home(req, res) {
-  const featuredProducts = await Product.find({ featured: true })
-    .populate("category")
-    .sort("-createdAt")
-    .limit(4)
-    .lean();
+  const featuredProducts = await Product.find().sort("-createdAt").lean();
   res.render("index", {
     title: "Nike Store | Move with confidence",
     featuredProducts,
     categories: res.locals.categories
   });
+};
+
+exports.productById = async function productById(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).render("404", {
+        title: "Product not found",
+        errorMessage: "Product not found"
+      });
+    }
+
+    const product = await Product.findById(req.params.id).lean();
+    if (!product) {
+      return res.status(404).render("404", {
+        title: "Product not found",
+        errorMessage: "Product not found"
+      });
+    }
+
+    const relatedProducts = await Product.find({
+      category: product.category,
+      _id: { $ne: product._id }
+    }).limit(4).lean();
+
+    return res.render("shop/product", {
+      title: `${product.name} | Nike Store`,
+      product,
+      relatedProducts
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 exports.shop = async function shop(req, res) {
@@ -32,14 +61,20 @@ exports.shop = async function shop(req, res) {
 
   if (search) filter.name = { $regex: escapeRegex(search), $options: "i" };
   if (categorySlug) {
-    const category = await Category.findOne({ slug: categorySlug }).lean();
-    if (!category) {
+    const categoryNames = {
+      shoes: "Shoes",
+      clothing: "Clothing",
+      bags: "Bags",
+      hoodies: "Hoodies"
+    };
+    const categoryName = categoryNames[categorySlug];
+    if (!categoryName) {
       return res.status(404).render("404", {
         title: "Category not found",
         errorMessage: "That collection does not exist."
       });
     }
-    filter.category = category._id;
+    filter.category = categoryName;
   }
 
   const sortOptions = {
@@ -51,7 +86,6 @@ exports.shop = async function shop(req, res) {
   const totalPages = Math.ceil(totalProducts / PAGE_SIZE);
   const currentPage = totalPages ? Math.min(page, totalPages) : 1;
   const products = await Product.find(filter)
-    .populate("category")
     .sort(sortOptions[sort])
     .skip((currentPage - 1) * PAGE_SIZE)
     .limit(PAGE_SIZE)
