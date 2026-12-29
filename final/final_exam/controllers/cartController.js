@@ -25,7 +25,9 @@ exports.show = async function show(req, res) {
   const removedMissingItem = cart.some((item) => !foundIds.has(item.productId));
   if (removedMissingItem) {
     req.session.cart = cart.filter((item) => foundIds.has(item.productId));
-    req.flash("error", "A deleted product was removed from your cart.");
+    if (!Array.isArray(res.locals.flash.error)) res.locals.flash.error = [];
+    res.locals.flash.error.push("A deleted product was removed from your cart.");
+    res.locals.errorMessages = res.locals.flash.error;
   }
 
   const liveCart = req.session.cart;
@@ -43,6 +45,8 @@ exports.show = async function show(req, res) {
   const freeShippingRemaining = subtotal > 0 && subtotal < FREE_SHIPPING_MINIMUM
     ? FREE_SHIPPING_MINIMUM - subtotal
     : 0;
+  const cartCount = liveCart.reduce((count, item) => count + Number(item.qty || 0), 0);
+  res.locals.cartCount = cartCount;
 
   res.render("cart", {
     title: "Your cart",
@@ -91,7 +95,7 @@ exports.add = async function add(req, res) {
   else cart.push({ productId: String(product._id), qty: quantity });
 
   req.flash("success", `${product.name} added to cart`);
-  res.redirect("/cart");
+  return redirectBack(req, res);
 };
 
 exports.update = async function update(req, res) {

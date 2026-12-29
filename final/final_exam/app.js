@@ -24,12 +24,16 @@ function createApp() {
   const app = express();
   const publicDirectory = path.join(__dirname, "public");
 
+  app.locals.cartCount = 0;
+  app.locals.flash = { success: [], error: [] };
+  app.locals.categories = [];
+  app.locals.user = null;
+
   app.set("view engine", "ejs");
   app.set("views", path.join(__dirname, "views"));
   app.set("layout", "layout");
   app.use(expressLayouts);
 
-  app.use(express.json({ limit: "100kb" }));
   app.use(express.urlencoded({ extended: false, limit: "100kb" }));
   app.use(logger);
   app.use(express.static(publicDirectory));
@@ -51,7 +55,7 @@ function createApp() {
   );
   app.use(flash());
 
-  app.use("/api", apiRoutes);
+  app.use("/api", express.json({ limit: "100kb" }), apiRoutes);
   app.use(viewLocals);
   app.use(csrf.setToken);
   app.use(csrf.verifyToken);

@@ -13,7 +13,8 @@ exports.home = async function home(req, res) {
   res.render("index", {
     title: "Nike Store | Move with confidence",
     featuredProducts,
-    categories: res.locals.categories
+    categories: res.locals.categories,
+    layout: false
   });
 };
 
@@ -39,10 +40,11 @@ exports.productById = async function productById(req, res, next) {
       _id: { $ne: product._id }
     }).limit(4).lean();
 
-    return res.render("shop/product", {
+    return res.render("product", {
       title: `${product.name} | Nike Store`,
       product,
-      relatedProducts
+      relatedProducts,
+      layout: false
     });
   } catch (error) {
     next(error);

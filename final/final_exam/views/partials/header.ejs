@@ -8,7 +8,7 @@
     <% }) %>
   </div>
   <div class="utility-bar">
-    <a href="/shop">Member benefits</a>
+    <a href="/">Jordan</a>
     <nav aria-label="Account navigation">
       <% if (user) { %>
         <% if (user.role === "admin") { %><a href="/admin">Store admin</a><% } %>
@@ -18,6 +18,8 @@
           <button type="submit" class="link-button">Sign out</button>
         </form>
       <% } else { %>
+        <a href="#stores">Find a Store</a>
+        <a href="#help">Help</a>
         <a href="/auth/register">Join Us</a>
         <a href="/auth/login">Sign In</a>
       <% } %>
@@ -26,7 +28,11 @@
   <div class="main-bar">
     <a class="brand" href="/" aria-label="Nike Store home">NIKE</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/shop">All</a>
+      <a href="/shop">New</a>
+      <a href="/shop/category/shoes">Men</a>
+      <a href="/shop/category/shoes">Women</a>
+      <a href="/shop/category/clothing">Kids</a>
+      <a href="/shop/category/hoodies">Sport</a>
       <% (categories || []).forEach((category) => { %>
         <a href="/shop/category/<%= category.slug %>"><%= category.name %></a>
       <% }) %>

@@ -5,7 +5,7 @@
   </a>
   <div class="product-info">
     <div>
-      <h3><a href="/product/<%= product.slug %>"><%= product.name %></a></h3>
+      <h3><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
       <p><%= product.subtitle || (product.category && product.category.name) || "Sportswear" %></p>
     </div>
     <strong>Rs. <%= Number(product.price).toFixed(2) %></strong>
