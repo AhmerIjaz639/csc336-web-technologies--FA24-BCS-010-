@@ -1,0 +1,6 @@
+<header class="admin-page-heading"><p class="eyebrow">Sales</p><h1>Orders</h1><p>Review customer purchases and update their status.</p></header>
+<section class="admin-panel">
+  <% if (orders.length) { %><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
+    <% orders.forEach((order) => { %><tr><td>#<%= String(order._id).slice(-8).toUpperCase() %></td><td><%= order.user ? order.user.name : "Account removed" %></td><td><%= new Date(order.createdAt).toLocaleDateString() %></td><td><span class="status-badge status-<%= order.status %>"><%= order.status %></span></td><td>$<%= order.total.toFixed(2) %></td><td><a href="/admin/orders/<%= order._id %>">Details</a></td></tr><% }) %>
+  </tbody></table></div><% } else { %><p class="empty-message">No orders have been placed yet.</p><% } %>
+</section>

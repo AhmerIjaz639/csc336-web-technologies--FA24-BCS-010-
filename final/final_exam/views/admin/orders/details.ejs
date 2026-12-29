@@ -1,0 +1,20 @@
+<header class="admin-page-heading"><p class="eyebrow">Sales</p><h1>Order #<%= String(order._id).slice(-8).toUpperCase() %></h1><p>Placed <%= new Date(order.createdAt).toLocaleString() %></p></header>
+<div class="admin-split">
+  <section class="admin-panel"><h2>Items</h2>
+    <ul class="order-items">
+      <% order.items.forEach((item) => { %><li><img src="<%= item.image %>" alt=""><span><strong><%= item.name %></strong><small>Quantity: <%= item.quantity %> · $<%= item.price.toFixed(2) %> each</small></span><strong>$<%= (item.price * item.quantity).toFixed(2) %></strong></li><% }) %>
+    </ul>
+    <p class="cart-total-line"><span>Total</span><strong>$<%= order.total.toFixed(2) %></strong></p>
+  </section>
+  <section class="admin-panel"><h2>Customer and delivery</h2>
+    <p><strong><%= order.shippingInfo.fullName %></strong><br><%= order.shippingInfo.email %><br><%= order.shippingInfo.phone %><br><%= order.shippingInfo.address %></p>
+    <p>Account: <%= order.user ? order.user.name : "Account removed" %></p>
+    <form action="/admin/orders/<%= order._id %>/status" method="post" class="admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="form-field" for="status">Order status
+        <select id="status" name="status"><% ["pending", "processing", "shipped", "delivered", "cancelled"].forEach((status) => { %><option value="<%= status %>" <%= order.status === status ? "selected" : "" %>><%= status %></option><% }) %></select>
+      </label>
+      <button class="button button-dark" type="submit">Update status</button>
+    </form>
+  </section>
+</div>

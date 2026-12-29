@@ -1,0 +1,35 @@
+<section class="shopping-page">
+  <nav class="breadcrumb"><a href="/cart">Your bag</a><span aria-hidden="true">/</span><span>Checkout</span></nav>
+  <h1>Checkout</h1>
+  <div class="checkout-layout">
+    <form action="/checkout" method="post" id="checkout-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <p class="form-intro">Delivering as <strong><%= user.name %></strong>. Add the delivery details below.</p>
+      <div class="form-field">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" value="<%= user.name %>" maxlength="80" required>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" value="<%= user.email %>" required>
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+      <div class="form-field">
+        <label for="address">Delivery address</label>
+        <textarea id="address" name="address" autocomplete="street-address" rows="3" required></textarea>
+      </div>
+      <p class="delivery-note">This is a learning project. No payment details are requested or charged.</p>
+      <button class="button button-dark button-large" type="submit">Place demo order</button>
+    </form>
+    <aside class="checkout-order">
+      <h2>Order summary</h2>
+      <% cart.items.forEach(({ product, quantity }) => { %>
+        <p><span><%= product.name %> × <%= quantity %></span><strong>$<%= (product.price * quantity).toFixed(2) %></strong></p>
+      <% }) %>
+      <p class="cart-total-line"><span>Total</span><strong>$<%= cart.total.toFixed(2) %></strong></p>
+    </aside>
+  </div>
+</section>
