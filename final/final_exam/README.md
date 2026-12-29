@@ -25,7 +25,7 @@ Optional:
 - PORT in `.env`; it defaults to 3000
 
 ```powershell
-cd final-exam
+cd final/final_exam
 npm install
 npm run seed
 npm start
