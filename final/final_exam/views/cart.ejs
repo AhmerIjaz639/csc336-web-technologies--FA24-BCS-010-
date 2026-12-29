@@ -23,6 +23,7 @@
                 <input id="quantity-<%= item.product._id %>" name="quantity" type="number" min="0" max="<%= Math.min(3, item.product.stock) %>" value="<%= item.qty %>" required>
                 <button class="button button-outline" type="submit">Update</button>
               </div>
+              <small>Enter 0 to remove this item.</small>
             </form>
             <strong class="cart-line-total">Rs. <%= Number(item.lineTotal).toFixed(2) %></strong>
             <form action="/cart/remove/<%= item.product._id %>" method="post">
